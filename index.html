@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>nisiosion Apps</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 40px; max-width: 700px; margin: auto; }
+    h1 { margin-bottom: 10px; }
+    a { text-decoration: none; }
+    .repo { margin: 8px 0; padding: 8px; border-bottom: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <h1>nisiosion Apps</h1>
+  <p>Tap to open GitHub Pages version</p>
+  <div id="repos">Loading...</div>
+
+  <script>
+    const username = "nisiosion";
+
+    fetch(`https://api.github.com/users/${username}/repos`)
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById("repos");
+        container.innerHTML = "";
+
+        data
+          .filter(repo => !repo.fork && repo.name !== `${username}.github.io`)
+          .forEach(repo => {
+            const pagesUrl = `https://${username}.github.io/${repo.name}/`;
+
+            const div = document.createElement("div");
+            div.className = "repo";
+            div.innerHTML = `
+              <a href="${pagesUrl}" target="_blank">
+                ${repo.name}
+              </a>
+            `;
+            container.appendChild(div);
+          });
+      })
+      .catch(() => {
+        document.getElementById("repos").textContent = "Failed to load repositories.";
+      });
+  </script>
+</body>
+</html>
